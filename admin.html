@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#080b0a"><title>PSJ Founder Portal | Demo</title><link rel="stylesheet" href="style.css"></head>
+<body class="admin-page">
+<header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">PSJ</span><span class="brand-copy">SPORTS <b>ARENA</b><small>FOUNDER PORTAL · DEMO</small></span></a><a class="admin-link" href="index.html">CUSTOMER WEBSITE ↗</a></header>
+<main class="admin-wrap">
+<section class="founder-login" id="founderLogin">
+<p class="eyebrow">SECURE-STYLE DEMO ACCESS</p><h1>FOUNDER <em>LOGIN.</em></h1>
+<div class="notice"><b>DEMO ONLY</b><br>These sample credentials are for today's presentation. This is not production security; do not use real customer data.</div>
+<form id="founderLoginForm" class="admin-card">
+<label>FOUNDER ID<input id="founderId" autocomplete="username" placeholder="Enter founder demo ID" required></label>
+<label>PASSWORD<input id="founderPassword" type="password" autocomplete="current-password" placeholder="Enter demo password" required></label>
+<button class="primary-btn" type="submit">OPEN FOUNDER DASHBOARD ↗</button><p id="founderLoginMessage" class="save-message"></p>
+<p class="demo-credentials">DEMO ID: <b>founder@psj.demo</b><br>DEMO PASSWORD: <b>PSJ@2026</b></p>
+</form><a class="back-link" href="index.html">← BACK TO CUSTOMER WEBSITE</a>
+</section>
+<section class="admin-dashboard" id="adminDashboard" hidden>
+<p class="eyebrow">VENUE CONTROL CENTRE · DEMO MODE</p><h1>ARENA <em>DASHBOARD.</em></h1>
+<div class="notice"><b>DEMO DATA</b><br>Bookings and settings are stored in this browser only. Slot availability is simulated and is not shared with other devices.</div>
+<div class="dashboard-stats" id="dashboardStats"></div>
+<section class="admin-card"><div class="admin-card-heading"><div><h2>BOOKING MANAGEMENT</h2><p class="muted">Review new requests and update their status.</p></div><button class="secondary-btn" id="refreshBookings" type="button">REFRESH</button></div><div id="adminBookingList" class="admin-booking-list"></div></section>
+<section class="admin-card"><h2>OPENING HOURS</h2><p class="muted">Edit opening and closing time for this browser demo.</p><div class="time-row"><label>OPENING TIME<input id="openTime" type="time" value="06:00"></label><label>CLOSING TIME<input id="closeTime" type="time" value="23:00"></label></div><button class="primary-btn" id="saveHours">SAVE HOURS <span>↗</span></button><p id="saveMessage" class="save-message"></p></section>
+<section class="admin-card"><h2>SPORTS LIST</h2><p class="muted">Available demo sports.</p><div id="adminSports" class="admin-sports"></div></section>
+<section class="admin-card"><h2>ARENA CONTACT DETAILS</h2><p class="muted">Saved details appear on the customer page in this browser.</p>
+<label>CONTACT PHONE<input id="venuePhone" type="tel" placeholder="+91 98765 43210"></label><label>WHATSAPP NUMBER (WITH COUNTRY CODE)<input id="venueWhatsapp" type="tel" placeholder="919876543210"></label><label>INSTAGRAM PROFILE URL<input id="venueInstagram" type="url" placeholder="https://www.instagram.com/yourprofile/"></label><label>VENUE ADDRESS<textarea id="venueAddressInput" rows="3" placeholder="Enter full arena address"></textarea></label><label>GOOGLE MAPS LINK<input id="venueMap" type="url" placeholder="https://maps.google.com/?q=..."></label>
+<button class="primary-btn" id="saveContact">SAVE CONTACT DETAILS <span>↗</span></button><p id="contactMessage" class="save-message"></p></section>
+<div class="admin-footer-actions"><a class="back-link" href="index.html">← CUSTOMER WEBSITE</a><button class="secondary-btn" id="founderLogout" type="button">FOUNDER LOG OUT</button></div>
+</section></main><script src="admin.js"></script></body></html>

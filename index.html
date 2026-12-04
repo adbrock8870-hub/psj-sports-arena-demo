@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b0a">
+  <title>PSJ SPORTS ARENA | Book Your Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">PSJ</span><span class="brand-copy">SPORTS <b>ARENA</b><small>PLAY. BOOK. COMPETE.</small></span></a>
+    <nav><a href="#sports">Sports</a><a href="#booking">Book a Slot</a><a href="#contact">Contact</a></nav>
+    <div class="header-actions"><button class="login-btn" id="loginOpen">CUSTOMER LOGIN</button><button class="login-btn" id="myBookingsOpen">MY BOOKINGS</button><a class="admin-link" href="admin.html">FOUNDER ↗</a></div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-grid"></div>
+      <div class="hero-content">
+        <p class="eyebrow"><span></span> YOUR GAME. YOUR ARENA.</p>
+        <h1>MAKE<br>YOUR <em>MOVE.</em></h1>
+        <p class="hero-sub">The game starts here. Choose your sport, pick your time and get ready to play.</p>
+        <a class="primary-btn" href="#booking">BOOK YOUR SLOT <span>↗</span></a>
+      </div>
+      <div class="hero-ball" aria-hidden="true"><div class="ball">⚽</div><div class="orbit"></div></div>
+      <div class="hero-foot">PSJ SPORTS ARENA <span>EST. YOUR GAME DAY</span></div>
+    </section>
+
+    <section class="section" id="sports">
+      <div class="section-heading"><div><p class="eyebrow">PICK YOUR GAME</p><h2>CHOOSE YOUR <em>SPORT.</em></h2></div><p class="muted">One arena. Multiple ways to play.</p></div>
+      <div class="sports-grid" id="sportsGrid"></div>
+    </section>
+
+    <section class="booking-section" id="booking">
+      <div class="section-heading"><div><p class="eyebrow">RESERVE YOUR GAME</p><h2>BOOK A <em>SLOT.</em></h2></div><p class="muted">30-minute booking slots</p></div>
+      <div class="booking-panel">
+        <div class="booking-form">
+          <label>SELECT SPORT<select id="sportSelect"></select></label>
+          <label>SELECT DATE<input type="date" id="bookingDate"></label>
+          <div class="slot-head"><span>AVAILABLE TIME SLOTS</span><small>Choose one slot</small></div>
+          <div class="slots" id="slots"><p class="muted">Select a date to view slots.</p></div>
+          <div class="selected" id="selectedSlot">No slot selected</div>
+        </div>
+        <div class="booking-aside"><span class="aside-icon">◷</span><h3>YOUR GAME<br>STARTS HERE.</h3><p>Choose a sport and date to view available 30-minute slots.</p><button class="primary-btn" id="continueBtn" disabled>CONTINUE <span>↗</span></button><small>Demo interface · Online payment and live availability are not connected yet.</small></div>
+      </div>
+    </section>
+
+    <section class="contact-strip contact-showcase" id="contact">
+      <div class="contact-intro">
+        <p class="eyebrow">CONNECT WITH PSJ SPORTS ARENA</p>
+        <h2>READY TO <em>PLAY?</em></h2>
+        <p class="contact-lead">Need a booking, directions or more information? Connect with our arena team using the details below.</p>
+      </div>
+      <div class="contact-circle-grid">
+        <a class="contact-circle" id="instagramLink" href="#contact" target="_blank" rel="noopener">
+          <span class="contact-symbol">◎</span><strong>INSTAGRAM</strong>
+          <span class="contact-detail" id="instagramDetail">Follow our arena updates, match moments and announcements.</span>
+          <span class="contact-action">VISIT PROFILE ↗</span>
+        </a>
+        <a class="contact-circle" id="whatsappLink" href="#contact" target="_blank" rel="noopener">
+          <span class="contact-symbol">◉</span><strong>WHATSAPP</strong>
+          <span class="contact-detail" id="whatsappDetail">Chat with us for booking enquiries and slot information.</span>
+          <span class="contact-action">CHAT WITH US ↗</span>
+        </a>
+        <a class="contact-circle" id="mapLink" href="https://www.google.com/maps/search/?api=1&query=PSJ+SPORTS+ARENA" target="_blank" rel="noopener">
+          <span class="contact-symbol">⌖</span><strong>LOCATION</strong>
+          <span class="contact-detail" id="venueAddress">PSJ SPORTS ARENA · Exact venue address will be updated soon.</span>
+          <span class="contact-action">GET DIRECTIONS ↗</span>
+        </a>
+        <a class="contact-circle" id="phoneLink" href="#contact">
+          <span class="contact-symbol">☎</span><strong>CONTACT</strong>
+          <span class="contact-detail" id="phoneDetail">Call the arena team for enquiries and booking assistance.</span>
+          <span class="contact-action">CALL THE ARENA ↗</span>
+        </a>
+      </div>
+      <p class="contact-footer-note">PSJ SPORTS ARENA · YOUR GAME. YOUR ARENA.</p>
+    </section>
+  </main>
+  <div class="modal-backdrop booking-backdrop" id="bookingWizard" aria-hidden="true">
+    <section class="booking-wizard" role="dialog" aria-modal="true" aria-labelledby="wizardTitle">
+      <button class="modal-close" id="wizardClose" aria-label="Close">×</button>
+      <p class="eyebrow">PSJ SPORTS ARENA · SLOT RESERVATION</p>
+      <div class="wizard-progress"><span class="active" id="stepDot1">1</span><i></i><span id="stepDot2">2</span><i></i><span id="stepDot3">3</span></div>
+      <div id="customerStep">
+        <h2 id="wizardTitle">PLAYER <em>DETAILS.</em></h2>
+        <p class="wizard-summary" id="bookingSummary"></p>
+        <form id="customerDetailsForm" class="wizard-form">
+          <label>FULL NAME<input id="customerName" type="text" placeholder="Enter your full name" required autocomplete="name"></label>
+          <label>MOBILE NUMBER<input id="customerPhone" type="tel" placeholder="10-digit mobile number" required pattern="[0-9+() -]{10,15}" autocomplete="tel"></label>
+          <label>EMAIL ADDRESS<input id="customerEmail" type="email" placeholder="you@example.com" required autocomplete="email"></label>
+          <button class="primary-btn wizard-next" type="submit">CONTINUE TO PAYMENT <span>↗</span></button>
+        </form>
+      </div>
+      <div id="paymentStep" hidden>
+        <h2>PAYMENT <em>METHOD.</em></h2>
+        <p class="wizard-summary" id="paymentSummary"></p>
+        <div class="amount-panel"><span>BOOKING AMOUNT</span><strong id="bookingAmount">Amount will be confirmed</strong><small>Demo price is not configured because the venue price has not yet been supplied.</small></div>
+        <div class="payment-options">
+          <label class="payment-option"><input type="radio" name="paymentMethod" value="cash" checked><span class="pay-icon">₹</span><span><b>PAY AT VENUE</b><small>Pay cash directly at PSJ SPORTS ARENA</small></span></label>
+          <label class="payment-option"><input type="radio" name="paymentMethod" value="gpay"><span class="pay-icon">G</span><span><b>GOOGLE PAY / UPI</b><small>Pay online using GPay or another UPI app</small></span></label>
+        </div>
+        <div class="cash-warning" id="cashWarning"><b>15-MINUTE ARRIVAL NOTICE</b><p>Please reach the arena at least 15 minutes before your selected slot if you choose cash payment. Your booking is not confirmed until the venue verifies it.</p></div>
+        <div class="gpay-note" id="gpayNote" hidden>DEMO PAYMENT ONLY: clicking continue simulates a successful UPI result for presentation. No UPI app opens and no money is transferred.</div>
+        <div class="wizard-actions"><button class="secondary-btn" id="backToDetails" type="button">← BACK</button><button class="primary-btn" id="confirmBooking" type="button">CONTINUE <span>↗</span></button></div>
+      </div>
+      <div id="bookingResult" hidden>
+        <h2>REQUEST <em>PREVIEW.</em></h2>
+        <p class="wizard-summary">Your details and selected payment method are ready in this demo.</p>
+        <div class="cash-warning"><b>DEMO ONLY</b><p>No real booking has been created and no payment has been collected. Firebase booking validation and verified GPay/UPI integration are still required.</p></div>
+        <button class="primary-btn wizard-next" id="finishBooking" type="button">DONE <span>✓</span></button>
+      </div>
+    </section>
+  </div>
+  <div class="modal-backdrop" id="loginModal" aria-hidden="true">
+    <section class="login-modal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+      <button class="modal-close" id="loginClose" aria-label="Close">×</button>
+      <p class="eyebrow">WELCOME TO THE ARENA</p><h2 id="loginTitle">PLAYER <em>LOGIN.</em></h2>
+      <button class="google-demo-btn" id="googleDemoLogin" type="button"><b>G</b> CONTINUE WITH GOOGLE <small>DEMO SIGN-IN</small></button><div class="demo-divider"><span>OR USE DEMO ACCOUNT</span></div><div class="auth-tabs"><button class="auth-tab active" data-mode="login">LOGIN</button><button class="auth-tab" data-mode="signup">CREATE ACCOUNT</button></div>
+      <form id="authForm">
+        <label>FULL NAME<input id="authName" type="text" placeholder="Your name" autocomplete="name" hidden></label>
+        <label>EMAIL ADDRESS<input id="authEmail" type="email" placeholder="you@example.com" required autocomplete="email"></label>
+        <label>PASSWORD<input id="authPassword" type="password" placeholder="Enter password" required minlength="6" autocomplete="current-password"></label>
+        <button class="primary-btn auth-submit" type="submit" id="authSubmit">LOGIN <span>↗</span></button>
+      </form>
+      <p class="auth-note" id="authNote">DEMO MODE: sign-in is simulated in this browser. No Google account or password is sent to a server.</p>
+      <a class="admin-login-link" href="admin.html">VENUE FOUNDER? <b>FOUNDER LOGIN ↗</b></a>
+    </section>
+  </div>
+  <div class="modal-backdrop" id="myBookingsModal" aria-hidden="true">
+    <section class="login-modal my-bookings-modal" role="dialog" aria-modal="true" aria-labelledby="myBookingsTitle">
+      <button class="modal-close" id="myBookingsClose" aria-label="Close">×</button>
+      <p class="eyebrow">PLAYER ACCOUNT · DEMO</p><h2 id="myBookingsTitle">MY <em>BOOKINGS.</em></h2>
+      <p class="auth-note" id="myBookingsIdentity">Sign in with the customer demo account to view your bookings.</p>
+      <div id="customerBookingList" class="customer-booking-list"></div>
+      <button class="secondary-btn" id="customerLogout" type="button" hidden>LOG OUT</button>
+    </section>
+  </div>
+  <footer><span>© 2026 PSJ SPORTS ARENA</span><span>POWERED BY <b>ZEVRION</b></span></footer>
+  <script src="app.js"></script>
+</body>
+</html>
